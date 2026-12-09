@@ -25,6 +25,11 @@ try{
   }
   console.log(await page.locator('#rescue').innerText());
   console.log(await page.evaluate(()=>({fps:document.querySelector('#fps').innerText,heapBytes:performance.memory.usedJSHeapSize,finite:window.measure().finite})));
+  await page.click('#evacuate');
+  assert.equal(await page.locator('#flightTitle').innerText(),'护送幸存者撤离');
+  await page.click('#launch');
+  await page.waitForFunction(()=>!document.querySelector('#flightHud').hidden);
+  await page.click('#flight');
   await page.click('#mission');
   await page.waitForFunction(()=>document.querySelector('#missionStatus').textContent.includes('0 / 3'));
   await page.click('#mission');

@@ -55,13 +55,14 @@ export function createRescue(scene, camera, setMode, bodies) {
   function finish(cancelled) {
     active=false;towing=false;root.visible=beam.visible=false;signal.hidden=true;
     action.hidden=true;meter.hidden=true;button.textContent='↻　再试救援';
+    document.querySelector('#evacuate').hidden=cancelled;
     status.textContent=cancelled?'任务已撤离':'全员获救 · 3 / 3';
     document.querySelector('#missionInfo').textContent=cancelled?'可随时重新出发':('用时 '+elapsed.toFixed(1)+' 秒');
   }
   function start() {
     if(active){finish(true);return}
     setMode(1);camera.position.set(0,1,-18);camera.rotation.set(0,0,0);
-    active=true;elapsed=total=0;hud.hidden=action.hidden=meter.hidden=signal.hidden=false;
+    document.querySelector('#evacuate').hidden=true;active=true;elapsed=total=0;hud.hidden=action.hidden=meter.hidden=signal.hidden=false;
     button.textContent='×　撤离任务';spawn();
   }
   function toggle(){
